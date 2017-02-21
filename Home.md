@@ -19,3 +19,5 @@
 10. [Synchronous Usage](https://github.com/DalSoft/DalSoft.RestClient/wiki/Synchronous-Usage)
 
 11. [Working with non JSON content](https://github.com/DalSoft/DalSoft.RestClient/wiki/Working-with-non-JSON-content)
+
+12. 
