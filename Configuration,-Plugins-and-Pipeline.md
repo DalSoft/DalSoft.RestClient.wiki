@@ -22,11 +22,11 @@ var restClient = new RestClient("http://jsonplaceholder.typicode.com", config);
 
 ## HttpClient Configuration using HttpClientHandler
 
-HttpClient is done using HttpClientHandler, simply create a instance of the HttpClientHandler and pass it the Config constructor. 
+HttpClient configuration is done using a HttpClientHandler, simply create an instance of the HttpClientHandler and pass it in the Config constructor. 
 
 > More information on [HttpClientHandler](https://blogs.msdn.microsoft.com/henrikn/2012/08/07/httpclient-httpclienthandler-and-webrequesthandler-explained/)
 
-Example using HttpClientHandler to populate cookies from the response to it's CookieContainer:
+Example using a HttpClientHandler to populate cookies from the response to it's CookieContainer:
 ```cs
 var cookieContainer = new CookieContainer();
 var httpClientHandler = new HttpClientHandler { CookieContainer = cookieContainer };
@@ -41,10 +41,10 @@ WebRequestHandler is .NET 4.5 full only and is [currently not supported](https:/
 
 ## DalSoft.RestClient Pipeline
 
-The Pipeline is just an easier way to pass [HttpMessageHandlers](https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers) to the underline HttpClient. The examples below are trivial but you can pretty much do anything with the request and response by using the Pipeline to manage your HttpMessageHandlers.
+The Pipeline is just an easier way to pass [HttpMessageHandlers](https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers) to the underline HttpClient. The examples below are trivial - but you can pretty much do anything with the request and response by using the Pipeline to manage your HttpMessageHandlers.
 
 ### Default Pipeline
-By Default DefaultJsonHandler is added to the beginning of the Pipeline, this deals with required headers and serializing the JSON response content to the HttpResponse message.
+By Default the DefaultJsonHandler is added to the beginning of the Pipeline, this deals with the required headers and serializing the JSON response content to a HttpResponse message.
 
 You can remove the DefaultJsonHandler from the Pipeline by setting UseDefaultHandlers to false.
 ```cs
@@ -56,7 +56,7 @@ var restClient = new RestClient("http://jsonplaceholder.typicode.com",
 #### Using DelegatingHandlers
 Simply pass one or more DelegatingHandlers to the Config constructor.
 
-This example using two DelegatingHandlers to add headers to the request:
+This example uses two DelegatingHandlers to add headers to the request:
 ```cs
 public class MyHandler1 : DelegatingHandler
 {
@@ -80,12 +80,12 @@ var restClient = new RestClient("http://jsonplaceholder.typicode.com",
                                 new Config(new MyHandler1(), new MyHandler2()));
 ```
 
-> Note the Config constructor accepts DelegatingHandlers, HttpMessageHandlers and HttpClientHandlers.
+> Note the Config constructor accepts DelegatingHandlers, HttpMessageHandlers and one HttpClientHandler.
 
 #### Using Func<>'s
-Simply pass one or more Func<> to the Config constructor.
+Simply pass one or more Func<>'s to the Config constructor.
 
-This example using two Func<>'s to add headers to the request:
+This example uses two Func<>'s to add headers to the request:
 ```cs
 dynamic restClient = new RestClient("http://headers.jsontest.com/", 
 new Config
@@ -93,12 +93,12 @@ new Config
   async (request, token, next) =>
   {
       request.Headers.Add("TestHandlerHeader1", "TestHandler1");
-      return await next(request, token);
+      return await next(request, token); //Call next handler in pipeline
   }, 
   async (request, token, next) =>
   {
       request.Headers.Add("TestHandlerHeader2", "TestHandler2");
-      return await next(request, token);
+      return await next(request, token); //Call next handler in pipeline
   }
 ));
 ```
@@ -115,7 +115,7 @@ new Config
   new DelegatingHandlerWrapper(async (request, token, next) =>
   {
       request.Headers.Add("TestHandlerHeader2", "TestHandler2");
-      return await next(request, token);
+      return await next(request, token); //Call next handler in pipeline
   })
 ));
 ```
@@ -123,8 +123,8 @@ new Config
 #### Fluently
 TODO:
 
-### Getting the Request Content Object in a Handler
-Use GetContent() extension method to get the object that was passed in the body of the request, for example restClient.Users.Post(new User{ id = 1 })
+### Getting the Request Content as an Object in a Handler
+Use the HttpRequestMessage extension method GetContent() to get the object that was passed in the body of the request, for example restClient.Users.Post(new User{ id = 1 })
 
 Example:
 ```cs
