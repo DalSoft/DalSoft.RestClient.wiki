@@ -25,4 +25,3 @@
 13. [Configuration, Plugins and Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline)
 
 14. [Guidance](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance)
-
