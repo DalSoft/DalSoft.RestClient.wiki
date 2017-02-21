@@ -28,29 +28,25 @@ HttpClient is done using HttpClientHandler, simply create a instance of the Http
 
 Example:
 ```cs
-var config = new Config
-{
-   //HttpClient request timeout https://msdn.microsoft.com/en-us/library/system.net.http.httpclient.timeout(v=vs.118).aspx
-   Timeout = TimeSpan.FromSeconds(10.0), 
-   //HttpClient MaxResponseContentBufferSize https://msdn.microsoft.com/en-us/library/system.net.http.httpclient.maxresponsecontentbuffersize(v=vs.118).aspx
-   MaxResponseContentBufferSize = 1000, 
-   //Whether to use the DefaultJsonHandler which is added to the beginning of Pipeline by default 
-   UseDefaultHandlers = false
-};
 
-var restClient = new RestClient("http://jsonplaceholder.typicode.com", config);
 ```
 
-> Note you can only one DefaultJsonHandler to the pipeline
+> Note you can only one HttpClientHandler to the pipeline
 
-## WebRequestHandler
+### WebRequestHandler
 WebRequestHandler is .NET 4.5 full only and is [currently not supported](https://github.com/DalSoft/DalSoft.RestClient/issues/21).
 
 ## DalSoft.RestClient Pipeline
 
-DefaultJsonHandler added to begin
-https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers
-Is a better way to config httpclient-message-handlers which allows you to to manage the request and response pipleline.
+The Pipeline is just an easier way to pass [HttpMessageHandlers](https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers) to the underline HttpClient. The examples below are trivial but using the Pipeline to manage your HttpMessageHandlers, you can pretty much do anything with the request and response.
+
+### Default Pipeline:
+By Default DefaultJsonHandler is added to the beginning of the Pipeline, this deals with headers and serializing the response content to the HttpResponse message.
+
+You can remove the DefaultJsonHandler from the Pipeline by setting UseDefaultHandlers to false.
+```cs
+var restClient = new RestClient("http://jsonplaceholder.typicode.com", new Config { UseDefaultHandlers = false });
+```
 
 Funcs
 Delegating handlers
@@ -58,6 +54,8 @@ Delegating handlers
 Mixing funcs and Delegating handlers
 
 Fluently
+
+### Getting the Request Content Object in a Handler
 
 ## Available Plugins (DelegatingHandlers that ship with DalSoft.RestClient)
 
