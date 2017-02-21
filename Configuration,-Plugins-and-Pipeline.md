@@ -45,7 +45,8 @@ By Default DefaultJsonHandler is added to the beginning of the Pipeline, this de
 
 You can remove the DefaultJsonHandler from the Pipeline by setting UseDefaultHandlers to false.
 ```cs
-var restClient = new RestClient("http://jsonplaceholder.typicode.com", new Config { UseDefaultHandlers = false });
+var restClient = new RestClient("http://jsonplaceholder.typicode.com", 
+                                new Config { UseDefaultHandlers = false });
 ```
 
 Funcs
