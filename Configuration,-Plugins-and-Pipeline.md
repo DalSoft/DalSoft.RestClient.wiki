@@ -26,31 +26,12 @@ HttpClient is done using HttpClientHandler, simply create a instance of the Http
 
 > More information on [HttpClientHandler](https://blogs.msdn.microsoft.com/henrikn/2012/08/07/httpclient-httpclienthandler-and-webrequesthandler-explained/)
 
-Example:
+Example using HttpClientHandler to populate cookies from the response to it's CookieContainer:
 ```cs
 var cookieContainer = new CookieContainer();
 var httpClientHandler = new HttpClientHandler { CookieContainer = cookieContainer };
 
-dynamic restClient = new RestClient("https://httpbin.org/cookies/set?testcookie1=darran1",  new Config
-(
-  httpClientHandler,
-  new DelegatingHandlerWrapper(async (request, token, next) =>
-  {
-     request.RequestUri = new Uri(request.RequestUri + "&testcookie2=darran2");
-     return await next(request, token);
-   }),
-   new DelegatingHandlerWrapper(async (request, token, next) =>
-   {
-      request.RequestUri = new Uri(request.RequestUri + "&testcookie3=darran3"); 
-       return await next(request, token);
-    })
-));
-
-await restClient.Get();
-
-Assert.That(cookieContainer.GetCookies(new Uri("https://httpbin.org"))["testcookie1"]?.Value, Is.EqualTo("darran1"));
-Assert.That(cookieContainer.GetCookies(new Uri("https://httpbin.org"))["testcookie2"]?.Value, Is.EqualTo("darran2"));
-Assert.That(cookieContainer.GetCookies(new Uri("https://httpbin.org"))["testcookie3"]?.Value, Is.EqualTo("darran3"));
+dynamic restClient = new RestClient("https://httpbin.org/cookies", new Config(httpClientHandler));
 ```
 
 > Note you can only one HttpClientHandler to the pipeline
