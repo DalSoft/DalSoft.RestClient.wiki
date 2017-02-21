@@ -56,14 +56,14 @@ var restClient = new RestClient("http://jsonplaceholder.typicode.com",
 #### Using DelegatingHandlers
 Simply pass one or more DelegatingHandlers to the Config constructor.
 
-This example using two DelegatingHandlers to add headers to the request.
+This example using two DelegatingHandlers to add headers to the request:
 ```cs
 public class MyHandler1 : DelegatingHandler
 {
    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, token cancellationToken)
    {
       request.Headers.Add("TestHandlerHeader1", "TestHandler1");     
-      return await base.SendAsync(request, token);
+      return await base.SendAsync(request, token); //Call next handler in pipeline
    }
 }
 
@@ -72,7 +72,7 @@ public class MyHandler2 : DelegatingHandler
    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, token cancellationToken)
    {
       request.Headers.Add("TestHandlerHeader2", "TestHandler2");     
-      return await base.SendAsync(request, token);
+      return await base.SendAsync(request, token); //Call next handler in pipeline
    }
 }
 
@@ -82,17 +82,67 @@ var restClient = new RestClient("http://jsonplaceholder.typicode.com",
 
 > Note the Config constructor accepts DelegatingHandlers, HttpMessageHandlers and HttpClientHandlers.
 
+#### Using Func<>'s
+Simply pass one or more Func<> to the Config constructor.
 
-Funcs
-Delegating handlers
+This example using two Func<>'s to add headers to the request:
+```cs
+dynamic restClient = new RestClient("http://headers.jsontest.com/", 
+new Config
+(
+  async (request, token, next) =>
+  {
+      request.Headers.Add("TestHandlerHeader1", "TestHandler1");
+      return await next(request, token);
+  }, 
+  async (request, token, next) =>
+  {
+      request.Headers.Add("TestHandlerHeader2", "TestHandler2");
+      return await next(request, token);
+  }
+));
+```
 
-Mixing funcs and Delegating handlers
+#### Mixing Func<>'s and DelegatingHandlers
+Use the DelegatingHandlerWrapper if you need to mix Func<>'s and DelegatingHandlers.
 
-Fluently
+Example:
+```cs
+dynamic restClient = new RestClient("http://headers.jsontest.com/", 
+new Config
+(
+  new MyHandler1(), 
+  new DelegatingHandlerWrapper(async (request, token, next) =>
+  {
+      request.Headers.Add("TestHandlerHeader2", "TestHandler2");
+      return await next(request, token);
+  })
+));
+```
+
+#### Fluently
+TODO:
 
 ### Getting the Request Content Object in a Handler
+Use GetContent() extension method to get the object that was passed in the body of the request, for example restClient.Users.Post(new User{ id = 1 })
+
+Example:
+```cs
+public class MyHandler1 : DelegatingHandler
+{
+   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, token cancellationToken)
+   {
+      var content = request.GetContent();
+      request.Content = new StringContent(JsonConvert.SerializeObject(content));   
+      
+      return await base.SendAsync(request, token); //Call next handler in pipeline
+   }
+}
+```
 
 ## Available Plugins (DelegatingHandlers that ship with DalSoft.RestClient)
 
-## Pull Request your plugins
-Completely extendable using
+### UnitTestHandler
+See [Unit Testing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Unit-Testing)
+
+
