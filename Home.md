@@ -20,4 +20,4 @@
 
 11. [Working with non JSON content](https://github.com/DalSoft/DalSoft.RestClient/wiki/Working-with-non-JSON-content)
 
-12. 
+12. [Disposing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Disposing)
