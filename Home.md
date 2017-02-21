@@ -6,7 +6,7 @@
 
 4. [The Dynamic Return Type and HttpResponseMessage](https://github.com/DalSoft/DalSoft.RestClient/wiki/The-Dynamic-Return-Type-and-HttpResponseMessage)
 
-5. [Get, Delete, Head](https://github.com/DalSoft/DalSoft.RestClient/wiki/https://github.com/DalSoft/DalSoft.RestClient/wiki/Get,-Delete,-Head)
+5. [Get, Delete, Head](https://github.com/DalSoft/DalSoft.RestClient/wiki/Get,-Delete,-Head)
 
 6. [Query Strings](https://github.com/DalSoft/DalSoft.RestClient/wiki/Query-Strings)
 
