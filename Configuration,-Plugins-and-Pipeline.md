@@ -47,6 +47,19 @@ var restClient = new RestClient("http://jsonplaceholder.typicode.com", config);
 WebRequestHandler is .NET 4.5 full only and is [currently not supported](https://github.com/DalSoft/DalSoft.RestClient/issues/21).
 
 ## DalSoft.RestClient Pipeline
+
+DefaultJsonHandler added to begin
 https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers
+Is a better way to config httpclient-message-handlers which allows you to to manage the request and response pipleline.
+
+Funcs
+Delegating handlers
+
+Mixing funcs and Delegating handlers
+
+Fluently
 
 ## Available Plugins (DelegatingHandlers that ship with DalSoft.RestClient)
+
+## Pull Request your plugins
+Completely extendable using
