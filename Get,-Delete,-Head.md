@@ -6,14 +6,6 @@ dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
 
 await client.Users.Get(1, new Dictionary<string, string> {{ "Accept", "application/json" }});
 ```
-Get, Delete and Head also optionally take an value (must be a [primitive type](https://msdn.microsoft.com/en-us/library/aa711900%28v=vs.71%29.aspx) ) representing the resource identity.
-
-```cs
-//Perform a HTTP GET to http://jsonplaceholder.typicode.com/users/1
-dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
-
-await client.Users().Get(1);
-```
 
 ```cs
 //Perform a HTTP GET to http://jsonplaceholder.typicode.com/users/1
@@ -22,3 +14,11 @@ dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
 await client.Users(1).Get();
 ```
 
+Get, Delete and Head also optionally take an value (must be a [primitive type](https://msdn.microsoft.com/en-us/library/aa711900%28v=vs.71%29.aspx) ) representing the resource identity.
+
+```cs
+//Perform a HTTP GET to http://jsonplaceholder.typicode.com/users/1
+dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
+
+await client.Users().Get(1);
+```
