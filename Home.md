@@ -23,5 +23,8 @@
 12. [Disposing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Disposing)
 
 13. [Configuration, Plugins and Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline)
+	[Available plugins] (https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline)
 
-14. [Guidance](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance)
+14. [Unit-Testing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Unit-Testing)
+
+15. [Guidance](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance)
