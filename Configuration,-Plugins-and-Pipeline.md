@@ -28,7 +28,29 @@ HttpClient is done using HttpClientHandler, simply create a instance of the Http
 
 Example:
 ```cs
+var cookieContainer = new CookieContainer();
+var httpClientHandler = new HttpClientHandler { CookieContainer = cookieContainer };
 
+dynamic restClient = new RestClient("https://httpbin.org/cookies/set?testcookie1=darran1",  new Config
+(
+  httpClientHandler,
+  new DelegatingHandlerWrapper(async (request, token, next) =>
+  {
+     request.RequestUri = new Uri(request.RequestUri + "&testcookie2=darran2");
+     return await next(request, token);
+   }),
+   new DelegatingHandlerWrapper(async (request, token, next) =>
+   {
+      request.RequestUri = new Uri(request.RequestUri + "&testcookie3=darran3"); 
+       return await next(request, token);
+    })
+));
+
+await restClient.Get();
+
+Assert.That(cookieContainer.GetCookies(new Uri("https://httpbin.org"))["testcookie1"]?.Value, Is.EqualTo("darran1"));
+Assert.That(cookieContainer.GetCookies(new Uri("https://httpbin.org"))["testcookie2"]?.Value, Is.EqualTo("darran2"));
+Assert.That(cookieContainer.GetCookies(new Uri("https://httpbin.org"))["testcookie3"]?.Value, Is.EqualTo("darran3"));
 ```
 
 > Note you can only one HttpClientHandler to the pipeline
@@ -40,7 +62,7 @@ WebRequestHandler is .NET 4.5 full only and is [currently not supported](https:/
 
 The Pipeline is just an easier way to pass [HttpMessageHandlers](https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers) to the underline HttpClient. The examples below are trivial but using the Pipeline to manage your HttpMessageHandlers, you can pretty much do anything with the request and response.
 
-### Default Pipeline:
+### Default Pipeline
 By Default DefaultJsonHandler is added to the beginning of the Pipeline, this deals with headers and serializing the response content to the HttpResponse message.
 
 You can remove the DefaultJsonHandler from the Pipeline by setting UseDefaultHandlers to false.
