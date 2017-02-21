@@ -21,3 +21,5 @@
 11. [Working with non JSON content](https://github.com/DalSoft/DalSoft.RestClient/wiki/Working-with-non-JSON-content)
 
 12. [Disposing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Disposing)
+
+13. [Configuration, Plugins and Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline)
