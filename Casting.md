@@ -70,7 +70,8 @@ public class User
 
 dynamic restClient = new RestClient("http://jsonplaceholder.typicode.com");
 
-/* http://jsonplaceholder.typicode.com/users/1 returns response body {phone_number:"+44 12345"}; */
+/* http://jsonplaceholder.typicode.com/users/1 
+returns response body {phone_number:"+44 12345"}; */
 User response = await restClient.Users(1).Get();
 
 //PhoneNumber has JsonProperty attribute
