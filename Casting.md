@@ -75,5 +75,5 @@ returns response body {phone_number:"+44 12345"}; */
 User response = await restClient.Users(1).Get();
 
 //PhoneNumber has JsonProperty attribute
-Assert.That(response.PhoneNumber, Is.EqualTo(user.phone_number));
+Assert.That(response.PhoneNumber, Is.EqualTo("+44 12345"));
 ```
