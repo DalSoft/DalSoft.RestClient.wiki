@@ -129,9 +129,8 @@ var config = new Config() //Build a pipeline using extension methods
                     .UseHttpClientHandler(new HttpClientHandler())
                     .UseHandler((request, token, next) => next(request, token))
                     .UseHandler(new UnitTestHandler())
-                    .UseUnitTestHandler(new HttpResponseMessage())
                     .UseUnitTestHandler(request => { })
-                    .UseUnitTestHandler(request => { }, new HttpResponseMessage());
+                    .UseUnitTestHandler(request => new HttpResponseMessage());
 
 dynamic restClient = new RestClient("http://headers.jsontest.com/", config);
 ```
