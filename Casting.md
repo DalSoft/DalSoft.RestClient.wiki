@@ -68,9 +68,9 @@ public class User
   public string PhoneNumber { get; set; }
 }
 
-var user = new { phone_number = "+44 12345" };
 dynamic restClient = new RestClient("http://jsonplaceholder.typicode.com");
 
+/* http://jsonplaceholder.typicode.com/users/1 returns response body {phone_number:"+44 12345"}; */
 User response = await restClient.Users(1).Get();
 
 //PhoneNumber has JsonProperty attribute
