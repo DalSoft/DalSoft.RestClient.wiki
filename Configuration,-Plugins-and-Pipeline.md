@@ -120,8 +120,21 @@ new Config
 ));
 ```
 
-#### Fluently
-TODO:
+#### Fluently Using PipelineExtensions
+I've created extension methods to make managing the pipeline look a bit prettier.
+
+Example:
+```cs
+var config = new Config() //Build a pipeline using extension methods
+                    .UseHttpClientHandler(new HttpClientHandler())
+                    .UseHandler((request, token, next) => next(request, token))
+                    .UseHandler(new UnitTestHandler())
+                    .UseUnitTestHandler(new HttpResponseMessage())
+                    .UseUnitTestHandler(request => { })
+                    .UseUnitTestHandler(request => { }, new HttpResponseMessage());
+
+dynamic restClient = new RestClient("http://headers.jsontest.com/", config);
+```
 
 ### Getting the Request Content as an Object in a Handler
 Use the HttpRequestMessage extension method GetContent() to get the object that was passed in the body of the request, for example restClient.Users.Post(new User{ id = 1 })
