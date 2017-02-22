@@ -1,4 +1,4 @@
-# Implicit casting
+## Implicit casting
 
 DalSoft.RestClient supports implicit casting to a static object type.
 
@@ -19,7 +19,7 @@ HttpResponseMessage httpResponseMessage = await client.Users.Get(1);
 
 Assert.That(httpResponseMessage.StatusCode, Is.EqualTo(HttpStatusCode.OK));
 ```
-# Collections
+## Collections
 
 DalSoft.RestClient supports collections either dynamically or as static object types. 
 
@@ -55,4 +55,24 @@ Example usage
 dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
 
 List<User> users = await client.Users.Get();
+```
+
+## Json.NET
+Under the hood DalSoft.RestClient uses Json.NET for serialization, this means you can use all the power of Json.NET to ensure your models are (de)serialized properly.
+
+Example
+```cs
+public class User
+{
+  [JsonProperty("phone_number")]
+  public string PhoneNumber { get; set; }
+}
+
+var user = new { phone_number = "+44 12345" };
+dynamic restClient = new RestClient("http://jsonplaceholder.typicode.com");
+
+User response = await restClient.Users(1).Get();
+
+//PhoneNumber has JsonProperty attribute
+Assert.That(response.PhoneNumber, Is.EqualTo(user.phone_number));
 ```
