@@ -60,7 +60,7 @@ This example uses two DelegatingHandlers to add headers to the request:
 ```cs
 public class MyHandler1 : DelegatingHandler
 {
-   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, token cancellationToken)
+   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
    {
       request.Headers.Add("TestHandlerHeader1", "TestHandler1");     
       return await base.SendAsync(request, token); //Call next handler in pipeline
@@ -69,7 +69,7 @@ public class MyHandler1 : DelegatingHandler
 
 public class MyHandler2 : DelegatingHandler
 {
-   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, token cancellationToken)
+   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
    {
       request.Headers.Add("TestHandlerHeader2", "TestHandler2");     
       return await base.SendAsync(request, token); //Call next handler in pipeline
@@ -142,7 +142,7 @@ Example:
 ```cs
 public class MyHandler1 : DelegatingHandler
 {
-   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, token cancellationToken)
+   protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
    {
       var content = request.GetContent();
       request.Content = new StringContent(JsonConvert.SerializeObject(content));   
