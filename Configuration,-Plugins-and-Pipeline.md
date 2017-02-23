@@ -152,6 +152,8 @@ public class MyHandler1 : DelegatingHandler
 }
 ```
 
+> GetContent() can return null
+
 ## Available Plugins (DelegatingHandlers that ship with DalSoft.RestClient)
 
 ### UnitTestHandler
