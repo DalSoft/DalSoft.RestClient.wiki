@@ -12,7 +12,7 @@
 
 * [Put, Post, Patch](https://github.com/DalSoft/DalSoft.RestClient/wiki/Put,-Post,-Patch)
 
-* [Default Headers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Default-Headers)
+* [Headers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Headers)
 
 * [Casting](https://github.com/DalSoft/DalSoft.RestClient/wiki/Casting)
 
