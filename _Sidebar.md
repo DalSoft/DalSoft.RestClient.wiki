@@ -27,7 +27,7 @@
 
 * [Configuration, Plugins and Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline)
   * [Available plugins](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#available-plugins-delegatinghandlers-that-ship-with-dalsoftrestclient)
-
+    * [UnitTestHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#unittesthandler)
 * [Unit Testing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Unit-Testing)
 
 * [Guidance](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance)
