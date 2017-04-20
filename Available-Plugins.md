@@ -1,9 +1,9 @@
 These are [DelegatingHandlers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#configuring-the-pipeline) that ship with DalSoft.RestClient, they extend what you can do with DalSoft.RestClient.
 
-### UnitTestHandler
+## UnitTestHandler
 See [Unit Testing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Unit-Testing)
 
-### FormUrlEncodedHandler
+## FormUrlEncodedHandler
 The FormUrlEncodedHandler allows you to post using "application/x-www-form-urlencoded" data. To use it simply add it to your Config and set the Content-Type to "application/x-www-form-urlencoded" and use as normal.
 
 
@@ -75,4 +75,4 @@ var result = await client
       .User(1)
       .Put(user);
 ```
-
+## MultipartFormDataHandler
