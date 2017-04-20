@@ -13,6 +13,9 @@
 * [Put, Post, Patch](https://github.com/DalSoft/DalSoft.RestClient/wiki/Put,-Post,-Patch)
 
 * [Headers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Headers)
+  * [Default Headers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Headers#default-headers)
+    * [Breaking Change Since Version 3.1](https://github.com/DalSoft/DalSoft.RestClient/wiki/Headers#breaking-change-since-version-31)
+  * [Per Request Headers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Headers#per-request-headers)
 
 * [Casting](https://github.com/DalSoft/DalSoft.RestClient/wiki/Casting)
 
