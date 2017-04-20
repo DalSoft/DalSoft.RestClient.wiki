@@ -29,12 +29,17 @@ Example usage:
 ```cs
 dynamic client = new RestClient("http://headers.jsontest.com/");
 
-client.Headers(new Dictionary<string, string> { { "Accept", "text/html" } }).Users.Get(1);
+await client
+            .Headers(new Dictionary<string, string> { { "Accept", "text/html" } })
+            .Users
+            .Get(1);
 ```
 
 You can also pass a header Dictionary<string, string> as the second argument to any verb.
 Example usage:
 ```cs
 dynamic client = new RestClient("http://headers.jsontest.com/");
-client.Users.Get(1, new Dictionary<string, string> { { "Accept", "text/html" } });
+await client
+            .Users
+            .Get(1, new Dictionary<string, string> { { "Accept", "text/html" } });
 ```
