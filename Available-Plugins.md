@@ -50,7 +50,7 @@ var users =  new
                    new { FirstName = "George", LastName = "Washington"  }, 
                    new { FirstName = "Abraham", LastName = "Lincoln" } 
                 }
-            }); 
+            }; 
 
 //POST user%5B0%5D.FirstName=George&user%5B0%5D.LastName=Washington&user%5B1%5D.FirstName=Abraham&user%5B1%5D.LastName=Lincoln  http://jsonplaceholder.typicode.com/users
 var result = await client
