@@ -30,9 +30,7 @@ Assert.AreEqual("text/html", result.HttpResponseMessage.Headers.GetValues("Accep
 
 You can use UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler allows you to return a fake response for a request, it does this by taking Action<HttpRequestMessage> or Func<HttpRequestMessage, HttpResponseMessage> in the constructor, which will be invoked by DalSoft.RestClient when returning it's response. 
 
-To use it simply add it to your Config.
-
-Example
+To use it simply add it to your Config for example
 ```cs
 dynamic client = new RestClient("http://test.com", new Config(new UnitTestHandler(request =>
 {
