@@ -1,1 +1,51 @@
-TODO
+It's trivial to mock any DalSoft.RestClient dependency in your unit testing, by mocking IHttpClientWrapper.
+
+**For example**
+```cs
+//Arrange
+var mockHttpClient = new Mock<IHttpClientWrapper>();
+var fakeResponse = new HttpResponseMessage
+{
+    RequestMessage = new HttpRequestMessage()
+};
+
+fakeResponse.Headers.Add("Accept", "text/html"); //change the response to suit you needs
+
+mockHttpClient
+    .Setup(_ => _.Send(HttpMethod.Get, It.IsAny<Uri>(), It.IsAny<IDictionary<string, string>>(), It.IsAny<object>()))
+    .Returns(Task.FromResult(fakeResponse));
+
+dynamic client = new RestClient(mockHttpClient.Object, "http://test.test");
+            
+//Act
+var result = await client.Get();
+
+//Assert
+Assert.AreEqual("text/html", result.HttpResponseMessage.Headers.GetValues("Accept")[0]);
+```
+
+## UnitTestHandler 
+
+However it's easier to work with the UnitTestHandler I created to fake/mock, pretty much anything in DalSoft.RestClient. 
+
+The UnitTestHandler handlers allows you to return a fake response for a request, it does this by taking Action<HttpRequestMessage> or Func<HttpRequestMessage, HttpResponseMessage> in the constructor, which will be invoked by DalSoft.RestClient when returning it's response. To use it simply add it to your Config.
+
+Example
+```cs
+dynamic client = new RestClient("http://test.com", new Config(new UnitTestHandler(request =>
+{
+    var response = new HttpResponseMessage();
+    if (request.Headers.Accept.FirstOrDefault()?.MediaType == "application/json")
+        return new HttpResponseMessage
+        {
+            Content = new StringContent("{'foo':'bar'}")
+        };
+
+    return response;
+})));
+
+var result = await client.whatever.Get();
+
+Assert.AreEqual("{'foo':'bar'}", result.ToString());
+```
+Extension / chained example
