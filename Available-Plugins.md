@@ -150,7 +150,7 @@ var result = await client
       .Post(multipartData);
 ```
 
-## Mixing file and form data
+### Mixing file and form data
 As you would expect MultipartFormDataHandler supports both file and form data in the same request. This works by just adding the properties you require to Post object as you normally would.
 
 ```cs
