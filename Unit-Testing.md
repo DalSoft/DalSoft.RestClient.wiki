@@ -24,11 +24,13 @@ var result = await client.Get();
 Assert.AreEqual("text/html", result.HttpResponseMessage.Headers.GetValues("Accept")[0]);
 ```
 
+> However read on as it's even easier, less code and more flexible to use the UnitTestHandler.
+
 ## UnitTestHandler 
 
-However it's easier to work with the UnitTestHandler I created to fake/mock, pretty much anything in DalSoft.RestClient. 
+You can use UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler allows you to return a fake response for a request, it does this by taking Action<HttpRequestMessage> or Func<HttpRequestMessage, HttpResponseMessage> in the constructor, which will be invoked by DalSoft.RestClient when returning it's response. 
 
-The UnitTestHandler handlers allows you to return a fake response for a request, it does this by taking Action<HttpRequestMessage> or Func<HttpRequestMessage, HttpResponseMessage> in the constructor, which will be invoked by DalSoft.RestClient when returning it's response. To use it simply add it to your Config.
+To use it simply add it to your Config.
 
 Example
 ```cs
