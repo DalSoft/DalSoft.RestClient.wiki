@@ -17,7 +17,7 @@ Asset.That(acceptHeader, Is.EqualTo("application/json"));
 ```
 
 ### Breaking Change Since Version 3.1
-Since version 3.1 the DefaultRequestHeaders Dictionary is readonly the only way to add DefaultHeaders is passing a Dictionary to the constructor. You can add/override the headers on a per request basis using the Headers method.
+Since version 3.1 the DefaultRequestHeaders Dictionary is readonly the only way to add DefaultHeaders is passing a Dictionary to the constructor. You can add/override the headers on a per request basis using the [Headers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Headers#per-request-headers) method.
 
 ~~client.DefaultRequestHeaders.Add("Accept", "application/json");~~ //Not supported since version 3.1
 
