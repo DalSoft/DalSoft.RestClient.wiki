@@ -171,4 +171,4 @@ var result = await client
       .Headers(new Dictionary<string, string> { { "Content-Type", "multipart/form-data" }})
       .Post(multipartData);
 ```
-> Nested objects and simple/complex arrays are supported in exactly the same way as in [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins/_edit#simple-array-example)
+> Nested objects and simple/complex arrays are supported in exactly the same way as in [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins/#simple-array-example)
