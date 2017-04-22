@@ -107,5 +107,5 @@ var htmlResult = await client
    .Get();
 
 Assert.AreEqual("{'foo':'bar'}", jsonResult.ToString());
-Assert.AreEqual("<foo /><bar />", jsonResult.ToString());
+Assert.AreEqual("<foo /><bar />", htmlResult.ToString());
 ```
