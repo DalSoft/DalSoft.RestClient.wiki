@@ -1,6 +1,6 @@
 It's trivial to mock any DalSoft.RestClient dependency in your unit testing, by mocking IHttpClientWrapper.
 
-**For example**
+For example
 ```cs
 //Arrange
 var mockHttpClient = new Mock<IHttpClientWrapper>();
@@ -28,7 +28,7 @@ Assert.AreEqual("text/html", result.HttpResponseMessage.Headers.GetValues("Accep
 
 ## UnitTestHandler 
 
-You can use UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler allows you to return a fake response for a request, it does this by taking Action<HttpRequestMessage> or Func<HttpRequestMessage, HttpResponseMessage> in the constructor, which will be invoked by DalSoft.RestClient when returning it's response. 
+You can use UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler allows you to return a fake response for a request, it does this by taking `Action<HttpRequestMessage>` or `Func<HttpRequestMessage, HttpResponseMessage>` in the constructor, which will be invoked by DalSoft.RestClient when returning it's response. 
 
 To use it simply add it to your Config for example
 ```cs
@@ -48,4 +48,64 @@ var result = await client.whatever.Get();
 
 Assert.AreEqual("{'foo':'bar'}", result.ToString());
 ```
-Extension / chained example
+
+You can also use the `UseUnitTestHandler()` extension method
+```cs
+var pipeline = new Config()
+   .UseUnitTestHandler(request =>
+   {
+       var response = new HttpResponseMessage();
+       if (request.Headers.Accept.FirstOrDefault()?.MediaType == "application/json")
+           return new HttpResponseMessage
+           {
+               Content = new StringContent("{'foo':'bar'}")
+           };
+
+       return response;
+   });
+
+dynamic client = new RestClient("http://test.com", pipeline);
+
+var result = await client.whatever.Get();
+
+Assert.AreEqual("{'foo':'bar'}", result.ToString());
+```
+
+Chaining using the `UseUnitTestHandler()` extension method will simplify your code.
+```cs
+var pipeline = new Config()
+   .UseUnitTestHandler(request =>
+   {
+       var response = new HttpResponseMessage();
+       if (request.Headers.Accept.FirstOrDefault()?.MediaType == "application/json")
+           return new HttpResponseMessage
+           {
+               Content = new StringContent("{'foo':'bar'}")
+           };
+
+       return response;
+   })
+   .UseUnitTestHandler(request =>
+   {
+       var response = new HttpResponseMessage();
+       if (request.Headers.Accept.FirstOrDefault()?.MediaType == "text/html")
+           return new HttpResponseMessage
+           {
+               Content = new StringContent("<foo /><bar />")
+           };
+
+       return response;
+   });
+
+dynamic client = new RestClient("http://test.com", pipeline);
+
+var jsonResult = await client.whatever.Get();
+
+var htmlResult = await client
+   .Headers(new Dictionary<string, string> { { "Content-Type", FormUrlEncodedContentType } })
+   .whatever
+   .Get();
+
+Assert.AreEqual("{'foo':'bar'}", jsonResult.ToString());
+Assert.AreEqual("<foo /><bar />", jsonResult.ToString());
+```
