@@ -23,9 +23,20 @@ Since version 3.1 the DefaultRequestHeaders Dictionary is readonly the only way 
 
 ## Per Request Headers
 
-You can add/override the default headers per request using the Headers method, the Headers methods takes one argument of Dictionary<string, string>, the key is a string representing the header field, and the value is a string representing the header field value.
+You can add/override the default headers per request using the Headers method, the Headers methods takes one argument of `Dictionary<string, string>`, the key is a string representing the header field, and the value is a string representing the header field value.
 
-Example usage:
+Example usage annoymous object:
+```cs
+dynamic client = new RestClient("http://headers.jsontest.com/");
+
+await client
+            .Headers(new { ContentType = "application/json", Accept = "text/html" })
+            .Users
+            .Get(1);
+```
+
+
+Example usage `Dictionary<string, string>`:
 ```cs
 dynamic client = new RestClient("http://headers.jsontest.com/");
 
