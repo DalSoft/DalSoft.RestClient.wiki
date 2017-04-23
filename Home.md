@@ -5,6 +5,7 @@
 * [How to Access Resources](https://github.com/DalSoft/DalSoft.RestClient/wiki/How-to-Access-Resources)
 
 * [The Dynamic Return Type and HttpResponseMessage](https://github.com/DalSoft/DalSoft.RestClient/wiki/The-Dynamic-Return-Type-and-HttpResponseMessage)
+  * [Mapping Models to Responses using JSON.Net](https://github.com/DalSoft/DalSoft.RestClient/wiki/The-Dynamic-Return-Type-and-HttpResponseMessage#mapping-models-to-responses-using-jsonnet)
 
 * [Get, Delete, Head](https://github.com/DalSoft/DalSoft.RestClient/wiki/Get,-Delete,-Head)
 
