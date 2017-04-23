@@ -13,7 +13,7 @@ Assert.That(result.ToString(), Is.StringContaining("Top Stories"));
 > This is a trivial example if you configure a [Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline) you can pretty much do anything with DalSoft.RestClient.
 
 ## Posting forms
-See [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#formurlencodedhandler_
+See [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#formurlencodedhandler)
 
 ## Posting files
-See [MultipartFormdDatahandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#multipartformdatahandler)
+See [MultipartFormdDataHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#multipartformdatahandler)
