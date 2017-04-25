@@ -28,7 +28,11 @@ Assert.AreEqual("text/html", result.HttpResponseMessage.Headers.GetValues("Accep
 
 ## UnitTestHandler 
 
-You can use UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler allows you to return a fake response for a request, it does this by taking `Action<HttpRequestMessage>` or `Func<HttpRequestMessage, HttpResponseMessage>` in the constructor, which will be invoked by DalSoft.RestClient when returning it's response. 
+You can use the UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler Works in a similar way to the [UseHandler() pipeline extension](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#fluently-using-pipelineextensions), which can be used to return a fake response for a request.
+
+UnitTestHandler like `UseHandler()` takes either a `Action<HttpRequestMessage>` or `Func<HttpRequestMessage, HttpResponseMessage>` as a parameter, which will be invoked by DalSoft.RestClient when returning it's response. 
+
+However unlike `UseHandler()` UnitTestHandler by design clones the usually disposed `HttpRequestMessage` or `HttpResponseMessage` allowing you to easily Assert anything about the request or response in your tests.  
 
 To use it simply add it to your Config for example
 ```cs
