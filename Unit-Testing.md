@@ -1,4 +1,4 @@
-It's trivial to mock any DalSoft.RestClient dependency in your unit testing, by mocking IHttpClientWrapper.
+It's trivial to mock DalSoft.RestClient as a dependency in your unit testing, by mocking IHttpClientWrapper.
 
 For example
 ```cs
@@ -28,7 +28,7 @@ Assert.AreEqual("text/html", result.HttpResponseMessage.Headers.GetValues("Accep
 
 ## UnitTestHandler 
 
-You can use the UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler Works in a similar way to the [UseHandler() pipeline extension](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#fluently-using-pipelineextensions), which can be used to return a fake response for a request.
+You can use the UnitTestHandler to fake/mock, pretty much anything in DalSoft.RestClient. The UnitTestHandler works in a similar way to the [UseHandler() pipeline extension](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#fluently-using-pipelineextensions), which can be used to return a fake response for a request.
 
 UnitTestHandler like `UseHandler()` takes either a `Action<HttpRequestMessage>` or `Func<HttpRequestMessage, HttpResponseMessage>` as a parameter, which will be invoked by DalSoft.RestClient when returning it's response. 
 
