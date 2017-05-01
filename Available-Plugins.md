@@ -172,3 +172,6 @@ var result = await client
       .Post(multipartData);
 ```
 > Nested objects and simple/complex arrays are supported in exactly the same way as in [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins/#simple-array-example)
+
+## RetryHandler
+See [Retrying Transient Errors](https://github.com/DalSoft/DalSoft.RestClient/wiki/Unit-Testing)
