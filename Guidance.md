@@ -10,15 +10,6 @@ The HttpContent object is disposed for you, so trying to read the Content stream
 
 Disposing of RestClient and therefore the underline HttpClient is left up to you. [The general advise is to create one instance for the lifetime of your application](http://aspnetmonsters.com/2016/08/2016-08-27-httpclientwrong/) as the RestClient and HttpClient it wraps are generally stateless and reusable across multiple calls.
 
-## Synchronous usage
-
-The HTTP methods don't support synchronous usage but as they return a Task you can just call Result.
-
-Example usage:
-```cs
-dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
-client.Users(1).Get().Result;
-```
 ## Retrying Transient Errors
 By default DalSoft.RestClient doesn't retry transient errors, however you can configure the RetryHandler in your pipeline to retry transient errors.
 
@@ -56,3 +47,13 @@ dynamic client = new RestClient("http://jsonplaceholder.typicode.com", config);
 This is a Exponential BackOffStrategy with maxRetries set to 3, waitToRetryInSeconds set to 2 and maxWaitToRetryInSeconds set to 10. This is optimum and safe for most use cases including Azure.
 
 > RetryHandler should work well for most use cases, if you have more complex requirements write your own [Handler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline) using a library such as [Polly](http://www.thepollyproject.org/). Feel free to copy how I catch [transient exceptions](https://github.com/DalSoft/DalSoft.RestClient/blob/master/DalSoft.RestClient/Handlers/RetryHandler.cs).
+
+## Synchronous usage
+
+The HTTP methods don't support synchronous usage but as they return a Task you can just call Result.
+
+Example usage:
+```cs
+dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
+client.Users(1).Get().Result;
+```
