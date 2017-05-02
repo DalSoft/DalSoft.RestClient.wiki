@@ -1,8 +1,8 @@
-* DalSoft.RestClient wraps System.Net.Http.HttpClient, DalSoft.RestClient like HttpClient is designed to created once per the lifetime of your application. If you using Dependency Injection it is safe to (and is recommended) to inject DalSoft.RestClient as a singleton.
+DalSoft.RestClient wraps System.Net.Http.HttpClient, DalSoft.RestClient like HttpClient is designed to created once per the lifetime of your application. If you using Dependency Injection it is safe to (and is recommended) to inject DalSoft.RestClient as a singleton.
 
-* DalSoft.RestClient is thread safe and performs best as a singleton because HttpClient is able to reuse sockets, you can read more in depth analysis of how this works in this [post](https://aspnetmonsters.com/2016/08/2016-08-27-httpclientwrong/).
+DalSoft.RestClient is thread safe and performs best as a singleton because HttpClient is able to reuse sockets, you can read more in depth analysis of how this works in this [post](https://aspnetmonsters.com/2016/08/2016-08-27-httpclientwrong/).
 
-* It is recommended that you use the [RetryHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance/#retrying-transient-errors) to retry transient errors.
+It is recommended that you use the [RetryHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance/#retrying-transient-errors) to retry transient errors.
 
 ## Disposing
 
