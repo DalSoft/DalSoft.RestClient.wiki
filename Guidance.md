@@ -44,7 +44,7 @@ var config = new Config().UseRetryHandler();
 dynamic client = new RestClient("http://jsonplaceholder.typicode.com", config);
 ```
 
-This sets a Exponential BackOffStrategy with maxRetries set to 3, waitToRetryInSeconds set to 2 and maxWaitToRetryInSeconds set to 10. This is optimum and safe for most use cases including Azure.
+This sets a Exponential BackOffStrategy with maxRetries set to 3, waitToRetryInSeconds set to 1.44 and maxWaitToRetryInSeconds set to 10. This is optimum and safe for most use cases including Azure.
 
 > RetryHandler should work well for most use cases, if you have more complex requirements write your own [Handler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline) using a library such as [Polly](http://www.thepollyproject.org/). Feel free to copy how I catch [transient exceptions](https://github.com/DalSoft/DalSoft.RestClient/blob/master/DalSoft.RestClient/Handlers/RetryHandler.cs).
 
