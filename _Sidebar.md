@@ -30,6 +30,16 @@
   * [Posting files](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#multipartformdatahandler)
 
 * [Configuration, Plugins and Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline)
+  * [General Configuration](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#general-configuration)
+  * [HttpClient Configuration using HttpClientHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#httpclient-configuration-using-httpclienthandler)
+    * [WebRequestHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#webrequesthandler)
+  * [DalSoft.RestClient Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#dalsoftrestclient-pipeline)
+  * [Configuring the Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#configuring-the-pipeline)
+    * [Using DelegatingHandlers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#using-delegatinghandlers)
+    * [Using Func<>'s](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#using-funcs)
+    * [Mixing Func<>'s and DelegatingHandlers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#mixing-funcs-and-delegatinghandlers)
+    * [Fluently Using PipelineExtensions](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#fluently-using-pipelineextensions)
+  * [Getting the Request Content as an Object in a Handler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#getting-the-request-content-as-an-object-in-a-handler)
 
 * [Available plugins](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins)
   * [UnitTestHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#unittesthandler)
