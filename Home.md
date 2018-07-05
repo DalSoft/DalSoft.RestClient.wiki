@@ -89,10 +89,10 @@ See [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guid
     * [Fluently Using PipelineExtensions](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#fluently-using-pipelineextensions)
   * [Getting the Request Content as an Object in a Handler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#getting-the-request-content-as-an-object-in-a-handler)
 
-* [Available Handlers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins)
-  * [UnitTestHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#unittesthandler)
-  * [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#formurlencodedhandler)
-  * [MultipartFormDataHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#multipartformdatahandler)
-  * [RetryHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#retryhandler)
+* [Available Handlers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Handlers)
+  * [UnitTestHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Handlers#unittesthandler)
+  * [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Handlers#formurlencodedhandler)
+  * [MultipartFormDataHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Handlers#multipartformdatahandler)
+  * [RetryHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Handlers#retryhandler)
 
 * [Unit Testing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Unit-Testing)
