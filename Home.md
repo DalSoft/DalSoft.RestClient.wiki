@@ -77,7 +77,7 @@ See [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guid
   * [Retrying Transient Errors](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance/#retrying-transient-errors)  
   * [Synchronous Usage](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#synchronous-usage)
 
-* [Configuration, Plugins and Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline)
+* [Configuration, Handlers and Pipeline](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Handlers-and-Pipeline)
   * [General Configuration](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#general-configuration)
   * [HttpClient Configuration using HttpClientHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#httpclient-configuration-using-httpclienthandler)
     * [WebRequestHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#webrequesthandler)
