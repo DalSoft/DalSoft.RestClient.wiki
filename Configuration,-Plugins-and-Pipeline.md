@@ -1,10 +1,10 @@
-Since version 3.0 DalSoft.RestClient supports granular configuration of the underline HttpClient via the Config class and it's Pipeline.
+Since version 3.0 DalSoft.RestClient supports granular configuration of the underline HttpClient via the Config class and it's Pipeline. From version 3.3.0 we support configuration of the HttpClient Pipeline using IHttpClientFactory.
 
 ## General Configuration
 
 General config is just done by setting properties on the Config object.
 
-Example:
+Direct instantiation example:
 
 ```cs
 var config = new Config
@@ -19,6 +19,16 @@ var config = new Config
 
 var restClient = new RestClient("http://jsonplaceholder.typicode.com", config);
 ```
+IHttpClientFactory DI example (usually in Startup.cs):
+```cs
+services.AddRestClient("http://jsonplaceholder.typicode.com")
+   .UseNoDefaultHandlers()
+   .HttpClientBuilder.ConfigureHttpClient(client =>
+   {
+      client.Timeout = TimeSpan.FromMinutes(1);
+      client.MaxResponseContentBufferSize = 1000;
+   });
+```
 
 ## HttpClient Configuration using HttpClientHandler
 
@@ -32,6 +42,15 @@ var cookieContainer = new CookieContainer();
 var httpClientHandler = new HttpClientHandler { CookieContainer = cookieContainer };
 
 dynamic restClient = new RestClient("https://httpbin.org/cookies", new Config(httpClientHandler));
+```
+
+IHttpClientFactory DI example (usually in Startup.cs):
+```cs
+var cookieContainer = new CookieContainer();
+
+services
+      .AddRestClient("https://httpbin.org/cookies")
+      .UseHttpClientHandler(() => new HttpClientHandler { CookieContainer = cookieContainer });
 ```
 
 > Note you can only add one HttpClientHandler to the pipeline
@@ -51,6 +70,13 @@ You can remove the DefaultJsonHandler from the Pipeline by setting UseDefaultHan
 var restClient = new RestClient("http://jsonplaceholder.typicode.com", 
                                 new Config { UseDefaultHandlers = false });
 ```
+
+IHttpClientFactory DI example (usually in Startup.cs):
+```cs
+services.AddRestClient("http://jsonplaceholder.typicode.com")
+   .UseNoDefaultHandlers();
+```
+
 ### Configuring the Pipeline 
 
 #### Using DelegatingHandlers
@@ -78,6 +104,12 @@ public class MyHandler2 : DelegatingHandler
 
 var restClient = new RestClient("http://jsonplaceholder.typicode.com", 
                                 new Config(new MyHandler1(), new MyHandler2()));
+
+//Or IHttpClientFactory DI example (usually in Startup.cs):
+services
+      .AddRestClient("http://jsonplaceholder.typicode.com")
+      .UseHandler(() => new MyHandler1())
+      .UseHandler(() => new MyHandler2());
 ```
 
 > Note the Config constructor accepts DelegatingHandlers, HttpMessageHandlers and one HttpClientHandler.
@@ -103,6 +135,22 @@ new Config
 ));
 ```
 
+Using IHttpClientFactory DI example (usually in Startup.cs):
+```cs
+services
+      .AddRestClient("http://headers.jsontest.com/)
+      .UseHandler(async (request, token, next) =>
+      {
+            request.Headers.Add("TestHandlerHeader1", "TestHandler1");
+            return await next(request, token); //Call next handler in pipeline
+      }
+      .UseHandler(async (request, token, next) =>
+      {
+            request.Headers.Add("TestHandlerHeader2", "TestHandler2");
+            return await next(request, token); //Call next handler in pipeline
+      });
+```
+
 #### Mixing Func<>'s and DelegatingHandlers
 Use the DelegatingHandlerWrapper if you need to mix Func<>'s and DelegatingHandlers.
 
@@ -119,6 +167,18 @@ new Config
   })
 ));
 ```
+Using IHttpClientFactory DI example (usually in Startup.cs):
+```cs
+services
+      .AddRestClient("http://headers.jsontest.com/")
+      .UseHandler(()=> new MyHandler1())
+      .UseHandler(async (request, token, next) =>
+      {
+            request.Headers.Add("TestHandlerHeader2", "TestHandler2");
+            return await next(request, token); //Call next handler in pipeline
+      });
+```
+
 
 #### Fluently Using PipelineExtensions
 I've created extension methods to make managing the pipeline look a bit prettier.
@@ -134,6 +194,17 @@ var config = new Config() //Build a pipeline using extension methods
 
 dynamic restClient = new RestClient("http://headers.jsontest.com/", config);
 ```
+Using IHttpClientFactory DI example (usually in Startup.cs):
+```cs
+services
+      .AddRestClient("http://headers.jsontest.com/")
+      .UseHttpClientHandler(() => new HttpClientHandler())
+      .UseHandler((request, token, next) => next(request, token))
+      .UseHandler(()=>new UnitTestHandler())
+      .UseUnitTestHandler(request => { })
+      .UseUnitTestHandler(request => new HttpResponseMessage());
+```
+> Note IHttpClientFactory only uses extension methods for it's HttpClient pipeline configuration
 
 ### Getting the Request Content as an Object in a Handler
 Use the HttpRequestMessage extension method GetContent() to get the object that was passed in the body of the request, for example restClient.Users.Post(new User{ id = 1 })
