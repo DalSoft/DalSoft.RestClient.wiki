@@ -1,4 +1,6 @@
-Since version 3.0 DalSoft.RestClient supports granular configuration of the underline HttpClient via the Config class and it's Pipeline. From version 3.3.0 we support configuration of the HttpClient Pipeline using IHttpClientFactory.
+Since version 3.0 DalSoft.RestClient supports granular configuration of the underline HttpClient via the Config class and it's Pipeline. 
+
+From version 3.3.0 we support configuration of the HttpClient Pipeline using IHttpClientFactory.
 
 ## General Configuration
 
