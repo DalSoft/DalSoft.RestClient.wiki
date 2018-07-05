@@ -11,4 +11,4 @@ dynamic client = new RestClient("http://jsonplaceholder.typicode.com");
 
 await client.Users.Get();
 ```
-> Note all HTTP methods are async
+> Note all HTTP methods are async. See [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#IHttpClientFactory) for more examples and how to use RestClient with IHttpClientFactory support.
