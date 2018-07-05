@@ -31,6 +31,7 @@
 
 * [Guidance](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance)
   * [Disposing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#disposing)
+  * [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#IHttpClientFactory)
   * [Retrying Transient Errors](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance/#retrying-transient-errors)  
   * [Synchronous Usage](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#synchronous-usage)
 
@@ -46,7 +47,7 @@
     * [Fluently Using PipelineExtensions](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#fluently-using-pipelineextensions)
   * [Getting the Request Content as an Object in a Handler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Configuration,-Plugins-and-Pipeline#getting-the-request-content-as-an-object-in-a-handler)
 
-* [Available plugins](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins)
+* [Available Handlers](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins)
   * [UnitTestHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#unittesthandler)
   * [FormUrlEncodedHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#formurlencodedhandler)
   * [MultipartFormDataHandler](https://github.com/DalSoft/DalSoft.RestClient/wiki/Available-Plugins#multipartformdatahandler)
