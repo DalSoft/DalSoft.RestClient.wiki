@@ -36,7 +36,7 @@ public class GitHubController : Controller
 }
 ```
 
-See [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#IHttpClientFactory) for more examples and details on our IHttpClientFactory support.
+See [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#ihttpclientfactory) for more examples and details on our IHttpClientFactory support.
 
 ## Everything You Need To Know
 
@@ -73,7 +73,7 @@ See [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guid
 
 * [Guidance](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance)
   * [Disposing](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#disposing)
-  * [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#IHttpClientFactory)
+  * [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#ihttpclientfactory)
   * [Retrying Transient Errors](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance/#retrying-transient-errors)  
   * [Synchronous Usage](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#synchronous-usage)
 
