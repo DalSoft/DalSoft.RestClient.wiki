@@ -35,7 +35,7 @@ public class Startup
 }
 ```
 
-Inject `IRestClientFactory` in your controller, which is how we support IHttpClientFactory.
+Then inject IRestClientFactory into your controller, which is how we support IHttpClientFactory.
 ```cs
 public class GitHubController : Controller
 {
@@ -70,7 +70,7 @@ public class Startup
 }
 ```
 
-Inject `IRestClientFactory` in your controller, which is how we support IHttpClientFactory and call CreateClient passing the name of your client.
+Then inject IRestClientFactory into your controller, which is how we support IHttpClientFactory and call CreateClient passing the name of your client.
 ```cs
 public class GitHubController : Controller
 {
