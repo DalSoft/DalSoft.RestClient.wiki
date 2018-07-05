@@ -1,12 +1,18 @@
 ## Default Headers
 
-Default Headers are added to every request, by default DalSoft.RestClient has accept and content headers set for JSON. You can add/override the default headers by providing a Dictionary<string,string> to the constructor, the key is a string representing the header field for example "Accept", and the value is a string representing the header field value for example "application/json".
+Default Headers are added to every request, by default DalSoft.RestClient has accept and content headers set for JSON. You can add/override the default headers by providing a Dictionary<string,string> or Headers to the constructor, the key is a string representing the header field for example "Accept", and the value is a string representing the header field value for example "application/json".
 
-Example usage add Default Headers:
+Example usage `Dictionary<string, string>`:
 ```cs
 dynamic client = new RestClient("http://jsonplaceholder.typicode.com", new Dictionary<string, string> { { "Accept", "text/html" } });
 ```
 
+Example usage using `Headers`:
+```cs
+dynamic client = new RestClient("http://jsonplaceholder.typicode.com", new Headers { { "Accept", "text/html" } } ));
+//Or
+dynamic client = new RestClient("http://jsonplaceholder.typicode.com", new Headers (new { Accept="text/html" });
+```
 Example usage reading Default Headers:
 ```cs
 dynamic client = new RestClient("http://headers.jsontest.com/");
@@ -23,9 +29,9 @@ Since version 3.1 the DefaultRequestHeaders Dictionary is readonly the only way 
 
 ## Per Request Headers
 
-You can add/override the default headers per request using the Headers method, the Headers methods takes one argument of `Dictionary<string, string>`, the key is a string representing the header field, and the value is a string representing the header field value.
+You can add/override the default headers per request using the Headers method, the Headers methods takes one argument of `Dictionary<string, string>`, Headers or an anonymous object, the key is a string representing the header field, and the value is a string representing the header field value.
 
-Example usage annoymous object:
+Example usage anonymous object:
 ```cs
 dynamic client = new RestClient("http://headers.jsontest.com/");
 
@@ -34,7 +40,6 @@ await client
             .Users
             .Get(1);
 ```
-
 
 Example usage `Dictionary<string, string>`:
 ```cs
@@ -46,6 +51,22 @@ await client
             .Get(1);
 ```
 
+Example usage `Headers`:
+```cs
+dynamic client = new RestClient("http://headers.jsontest.com/");
+
+await client
+            .Headers(new Headers { { "Accept", "text/html" } })
+            .Users
+            .Get(1);
+//Or
+
+await client
+            .Headers(new Headers(new { Accept = "text/html" }))
+            .Users
+            .Get(1);
+```
+
 You can also pass a header Dictionary<string, string> as the second argument to any verb.
 Example usage:
 ```cs
@@ -53,4 +74,16 @@ dynamic client = new RestClient("http://headers.jsontest.com/");
 await client
             .Users
             .Get(1, new Dictionary<string, string> { { "Accept", "text/html" } });
+//Or
+
+dynamic client = new RestClient("http://headers.jsontest.com/");
+await client
+            .Users
+            .Get(1, new Headers { { "Accept", "text/html" } });
+//Or 
+
+dynamic client = new RestClient("http://headers.jsontest.com/");
+await client
+            .Users
+            .Get(1, new Headers(new { Accept = "text/html" }));
 ```
