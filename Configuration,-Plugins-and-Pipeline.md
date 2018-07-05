@@ -140,12 +140,12 @@ new Config
 Using IHttpClientFactory DI example (usually in Startup.cs):
 ```cs
 services
-      .AddRestClient("http://headers.jsontest.com/)
+      .AddRestClient("http://headers.jsontest.com/")
       .UseHandler(async (request, token, next) =>
       {
             request.Headers.Add("TestHandlerHeader1", "TestHandler1");
             return await next(request, token); //Call next handler in pipeline
-      }
+      })
       .UseHandler(async (request, token, next) =>
       {
             request.Headers.Add("TestHandlerHeader2", "TestHandler2");
