@@ -35,6 +35,9 @@ public class GitHubController : Controller
    }        
 }
 ```
+
+See [IHttpClientFactory](https://github.com/DalSoft/DalSoft.RestClient/wiki/Guidance#IHttpClientFactory) for more examples and details on our IHttpClientFactory support.
+
 ## Everything You Need To Know
 
 * [Getting Started](https://github.com/DalSoft/DalSoft.RestClient/wiki/Getting-Started)
