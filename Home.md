@@ -35,6 +35,7 @@ public class GitHubController : Controller
    }        
 }
 ```
+## Everything You Need To Know
 
 * [Getting Started](https://github.com/DalSoft/DalSoft.RestClient/wiki/Getting-Started)
 
