@@ -1,3 +1,41 @@
+## New in Version 3.3.0 IHttpClientFactory Goodness!
+
+In version 3.3.0 we added support for .NET Core's 2.1 [IHttpClientFactory](https://www.stevejgordon.co.uk/introduction-to-httpclientfactory-aspnetcore). 
+
+First register your RestClient as a service in Startup.cs.
+```cs
+public class Startup
+{
+   public void ConfigureServices(IServiceCollection services)
+   {
+      services.AddRestClient("https://api.github.com");
+   }
+}
+```
+
+Then inject `IRestClientFactory` into your controller, which is how we support IHttpClientFactory.
+```cs
+public class GitHubController : Controller
+{
+   private readonly IRestClientFactory _restClientFactory;
+        
+   public GitHubController(IRestClientFactory restClientFactory)
+   {
+      _restClientFactory = restClientFactory;
+   }
+
+   [Route("github/users/dalsoft"), HttpGet]
+   public async Task<List<Repository>> CreateClient()
+   {
+      dynamic restClient = _restClientFactory.CreateClient();
+            
+      var repositories = await restClient.users.dalsoft.repos.Get();
+            
+      return repositories;
+   }        
+}
+```
+
 * [Getting Started](https://github.com/DalSoft/DalSoft.RestClient/wiki/Getting-Started)
 
 * [Supported Platforms](https://github.com/DalSoft/DalSoft.RestClient/wiki/Supported-Platforms)
