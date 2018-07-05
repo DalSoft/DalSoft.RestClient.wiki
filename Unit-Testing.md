@@ -113,3 +113,26 @@ var htmlResult = await client
 Assert.AreEqual("{'foo':'bar'}", jsonResult.ToString());
 Assert.AreEqual("<foo /><bar />", htmlResult.ToString());
 ```
+
+Using IHttpClientFactory DI example (usually in Startup.cs):
+```cs
+services
+      .AddRestClient("http://headers.jsontest.com/")
+      .UseUnitTestHandler(request =>
+      {
+            var response = new HttpResponseMessage();
+            if (request.Headers.Accept.FirstOrDefault()?.MediaType == "application/json")
+            return new HttpResponseMessage
+            {
+                  Content = new StringContent("{'foo':'bar'}")
+            };
+
+            return response;
+      });
+
+dynamic _restClientFactory.CreateClient(); //_restClientFactory is the injected IHttpRestClientFactory;
+
+var result = await client.whatever.Get();
+
+Assert.AreEqual("{'foo':'bar'}", result.ToString());
+```
