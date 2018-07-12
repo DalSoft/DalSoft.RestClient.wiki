@@ -58,7 +58,7 @@ services
 > Note you can only add one HttpClientHandler to the pipeline
 
 ### WebRequestHandler
-WebRequestHandler is .NET 4.5 full only and is [currently not supported](https://github.com/DalSoft/DalSoft.RestClient/issues/21).
+WebRequestHandler is .NET 4.5 full only and is [currently not supported](https://github.com/dotnet/corefx/issues/26223). Use .NET Core 2.1 SocketsHttpHandler instead)
 
 ## DalSoft.RestClient Handler Pipeline
 
