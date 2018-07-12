@@ -60,9 +60,11 @@ services
 ### WebRequestHandler
 WebRequestHandler is .NET 4.5 full only and is [currently not supported](https://github.com/DalSoft/DalSoft.RestClient/issues/21).
 
-## DalSoft.RestClient Pipeline
+## DalSoft.RestClient Handler Pipeline
 
-The Pipeline is just an easier way to pass [HttpMessageHandlers](https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers) to the underline HttpClient. The examples below are trivial - but you can pretty much do anything with the request and response by using the Pipeline to manage your HttpMessageHandlers.
+The Pipeline is just an easier way to pass [HttpMessageHandlers](https://docs.microsoft.com/en-us/aspnet/web-api/overview/advanced/httpclient-message-handlers) to the underline HttpClient. The examples below are trivial - but you can pretty much do anything with the request and response by using the Pipeline to manage your HttpMessageHandlers. 
+
+> **You can do anything with DalSoft.RestClient that you can with HttpClient usually with less code**
 
 ### Default Pipeline
 By Default the DefaultJsonHandler is added to the beginning of the Pipeline, this deals with the required headers and serializing the JSON response content to a HttpResponse message.
